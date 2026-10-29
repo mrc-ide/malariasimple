@@ -55,6 +55,58 @@ run_simulation <- function(params, n_particles = 1, full_output = FALSE){
   return(out)
 }
 
+#' @title Run deterministic mosquito-only model
+#' @description Generates and runs the mosquito-only (entomological) version of the deterministic
+#' malariasimple model. Human, immunity and parasite components are excluded; the model tracks
+#' larval stages and the total adult mosquito population (mv).
+#' @param params List of model parameters generated using get_parameters() and other helper functions
+#' @param n_particles Number of simulations to perform
+#' @param full_output Boolean variable stating whether model should output model outputs, or a selected few.
+#' @examples
+#' params <- get_parameters() |>
+#'           set_equilibrium(init_EIR = 10)
+#' ento_output <- run_ento_simulation(params)
+#' @export
+
+run_ento_simulation <- function(params, n_particles = 1, full_output = FALSE){
+  if(params$equilibrium_set == 0) stop("Equilibrium values have not been set")
+  if(params$stochastic) stop("Only a deterministic version of the mosquito-only model is available")
+  gen <- ento_determinstic
+  sys <- dust2::dust_system_create(gen(), params, n_particles = n_particles, dt = 1/params$tsd)
+
+  dust2::dust_system_set_state_initial(sys)
+  time <- 0:params$n_days
+  out <- dust2::dust_system_simulate(sys, time)
+
+  if(n_particles > 1){
+    out <- aperm(out, perm = c(3, 1, 2))
+    out <- out[-1,,]
+  } else{
+    out <- aperm(out,c(2,1))
+    out <- out[-1,]
+  }
+  #Add time to output
+  time <- 1:params$n_days
+  time_slice <- array(time, dim = c(1, length(time), n_particles)) |> drop()
+  out <- abind::abind(out, time_slice, along = 2)  # Add "time" as the last column of the second dimension
+
+  #Add colnames to output
+  colnames <- get_output_colnames(sys, params)
+  dimnames(out)[[2]] <- c(colnames,"time")
+
+  #Only output select variables (unless requested otherwise)
+  if(!full_output){
+    selected_cols <- c("time","EL","LL","PL","mv")
+    if(n_particles == 1){
+      out <- out[,selected_cols]
+    } else {
+      out <- out[,selected_cols,]
+    }
+
+  }
+  return(out)
+}
+
 #' @title Get column names for simulation output
 #' @param sys Dust system. Output from dust2::dust_system_create()
 #' @param params Simulation parameters

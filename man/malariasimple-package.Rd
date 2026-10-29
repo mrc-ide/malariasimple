@@ -12,6 +12,7 @@ A faster, simpler implementation of malariasimulation built using the package 'o
 Useful links:
 \itemize{
   \item \url{https://github.com/mrc-ide/malariasimple}
+  \item \url{https://mrc-ide.github.io/malariasimple/}
   \item Report bugs at \url{https://github.com/mrc-ide/malariasimple/issues}
 }
 

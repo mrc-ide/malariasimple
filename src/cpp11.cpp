@@ -5,6 +5,90 @@
 #include "cpp11/declarations.hpp"
 #include <R_ext/Visibility.h>
 
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_alloc(cpp11::list r_pars, cpp11::sexp r_time, cpp11::list r_time_control, cpp11::sexp r_n_particles, cpp11::sexp r_n_groups, cpp11::sexp r_seed, cpp11::sexp r_deterministic, cpp11::sexp r_n_threads);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_alloc(SEXP r_pars, SEXP r_time, SEXP r_time_control, SEXP r_n_particles, SEXP r_n_groups, SEXP r_seed, SEXP r_deterministic, SEXP r_n_threads) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_alloc(cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(r_pars), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_time), cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(r_time_control), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_n_particles), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_n_groups), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_seed), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_deterministic), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_n_threads)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_run_to_time(cpp11::sexp ptr, cpp11::sexp r_time);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_run_to_time(SEXP ptr, SEXP r_time) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_run_to_time(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_time)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_state(cpp11::sexp ptr, cpp11::sexp r_index_state, cpp11::sexp r_index_particle, cpp11::sexp r_index_group, bool preserve_particle_dimension, bool preserve_group_dimension);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_state(SEXP ptr, SEXP r_index_state, SEXP r_index_particle, SEXP r_index_group, SEXP preserve_particle_dimension, SEXP preserve_group_dimension) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_state(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_index_state), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_index_particle), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_index_group), cpp11::as_cpp<cpp11::decay_t<bool>>(preserve_particle_dimension), cpp11::as_cpp<cpp11::decay_t<bool>>(preserve_group_dimension)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_time(cpp11::sexp ptr);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_time(SEXP ptr) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_time(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_set_state_initial(cpp11::sexp ptr);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_set_state_initial(SEXP ptr) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_set_state_initial(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_set_state(cpp11::sexp ptr, cpp11::list r_state);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_set_state(SEXP ptr, SEXP r_state) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_set_state(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr), cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(r_state)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_reorder(cpp11::sexp ptr, cpp11::integers r_index);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_reorder(SEXP ptr, SEXP r_index) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_reorder(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr), cpp11::as_cpp<cpp11::decay_t<cpp11::integers>>(r_index)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_rng_state(cpp11::sexp ptr);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_rng_state(SEXP ptr) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_rng_state(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_set_rng_state(cpp11::sexp ptr, cpp11::sexp r_rng_state);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_set_rng_state(SEXP ptr, SEXP r_rng_state) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_set_rng_state(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_rng_state)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_set_time(cpp11::sexp ptr, cpp11::sexp r_time);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_set_time(SEXP ptr, SEXP r_time) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_set_time(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_time)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_update_pars(cpp11::sexp ptr, cpp11::list pars);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_update_pars(SEXP ptr, SEXP pars) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_update_pars(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr), cpp11::as_cpp<cpp11::decay_t<cpp11::list>>(pars)));
+  END_CPP11
+}
+// ento_determinstic.cpp
+SEXP dust2_system_ento_determinstic_simulate(cpp11::sexp ptr, cpp11::sexp r_times, cpp11::sexp r_index_state, bool preserve_particle_dimension, bool preserve_group_dimension);
+extern "C" SEXP _malariasimple_dust2_system_ento_determinstic_simulate(SEXP ptr, SEXP r_times, SEXP r_index_state, SEXP preserve_particle_dimension, SEXP preserve_group_dimension) {
+  BEGIN_CPP11
+    return cpp11::as_sexp(dust2_system_ento_determinstic_simulate(cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(ptr), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_times), cpp11::as_cpp<cpp11::decay_t<cpp11::sexp>>(r_index_state), cpp11::as_cpp<cpp11::decay_t<bool>>(preserve_particle_dimension), cpp11::as_cpp<cpp11::decay_t<bool>>(preserve_group_dimension)));
+  END_CPP11
+}
 // malariasimple_deterministic.cpp
 SEXP dust2_system_malariasimple_deterministic_alloc(cpp11::list r_pars, cpp11::sexp r_time, cpp11::list r_time_control, cpp11::sexp r_n_particles, cpp11::sexp r_n_groups, cpp11::sexp r_seed, cpp11::sexp r_deterministic, cpp11::sexp r_n_threads);
 extern "C" SEXP _malariasimple_dust2_system_malariasimple_deterministic_alloc(SEXP r_pars, SEXP r_time, SEXP r_time_control, SEXP r_n_particles, SEXP r_n_groups, SEXP r_seed, SEXP r_deterministic, SEXP r_n_threads) {
@@ -402,6 +486,18 @@ static const R_CallMethodDef CallEntries[] = {
     {"_malariasimple_dust2_filter_malariasimple_stochastic_run",                    (DL_FUNC) &_malariasimple_dust2_filter_malariasimple_stochastic_run,                    9},
     {"_malariasimple_dust2_filter_malariasimple_stochastic_set_rng_state",          (DL_FUNC) &_malariasimple_dust2_filter_malariasimple_stochastic_set_rng_state,          2},
     {"_malariasimple_dust2_filter_malariasimple_stochastic_update_pars",            (DL_FUNC) &_malariasimple_dust2_filter_malariasimple_stochastic_update_pars,            3},
+    {"_malariasimple_dust2_system_ento_determinstic_alloc",                         (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_alloc,                         8},
+    {"_malariasimple_dust2_system_ento_determinstic_reorder",                       (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_reorder,                       2},
+    {"_malariasimple_dust2_system_ento_determinstic_rng_state",                     (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_rng_state,                     1},
+    {"_malariasimple_dust2_system_ento_determinstic_run_to_time",                   (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_run_to_time,                   2},
+    {"_malariasimple_dust2_system_ento_determinstic_set_rng_state",                 (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_set_rng_state,                 2},
+    {"_malariasimple_dust2_system_ento_determinstic_set_state",                     (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_set_state,                     2},
+    {"_malariasimple_dust2_system_ento_determinstic_set_state_initial",             (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_set_state_initial,             1},
+    {"_malariasimple_dust2_system_ento_determinstic_set_time",                      (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_set_time,                      2},
+    {"_malariasimple_dust2_system_ento_determinstic_simulate",                      (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_simulate,                      5},
+    {"_malariasimple_dust2_system_ento_determinstic_state",                         (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_state,                         6},
+    {"_malariasimple_dust2_system_ento_determinstic_time",                          (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_time,                          1},
+    {"_malariasimple_dust2_system_ento_determinstic_update_pars",                   (DL_FUNC) &_malariasimple_dust2_system_ento_determinstic_update_pars,                   2},
     {"_malariasimple_dust2_system_malariasimple_deterministic_alloc",               (DL_FUNC) &_malariasimple_dust2_system_malariasimple_deterministic_alloc,               8},
     {"_malariasimple_dust2_system_malariasimple_deterministic_compare_data",        (DL_FUNC) &_malariasimple_dust2_system_malariasimple_deterministic_compare_data,        4},
     {"_malariasimple_dust2_system_malariasimple_deterministic_reorder",             (DL_FUNC) &_malariasimple_dust2_system_malariasimple_deterministic_reorder,             2},
