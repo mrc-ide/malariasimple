@@ -71,7 +71,7 @@ run_simulation <- function(params, n_particles = 1, full_output = FALSE){
 run_ento_simulation <- function(params, n_particles = 1, full_output = FALSE){
   if(params$equilibrium_set == 0) stop("Equilibrium values have not been set")
   if(params$stochastic) stop("Only a deterministic version of the mosquito-only model is available")
-  gen <- ento_determinstic
+  gen <- ento_deterministic
   sys <- dust2::dust_system_create(gen(), params, n_particles = n_particles, dt = 1/params$tsd)
 
   dust2::dust_system_set_state_initial(sys)

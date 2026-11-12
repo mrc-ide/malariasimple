@@ -178,3 +178,9 @@ wbar <- 1 - Q0 + Q0*wh
 
 # p1 is the updated p10 given that interventions are now in place:
 p1 <- wbar*p10/(1-zbar*p10)
+
+##------------- FOR INTERACTION WITH MONTY. ALLOWS FITTING TO MOSQUITO DENSITY DATA --------------
+phi <- parameter(1)
+sigma_mv <- parameter(0.5)
+mv_obs_logged <- data()
+mv_obs_logged ~ Normal(log(mv * phi), sigma_mv)
