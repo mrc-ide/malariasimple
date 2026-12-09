@@ -182,6 +182,6 @@ p1 <- wbar*p10/(1-zbar*p10)
 ##------------- FOR INTERACTION WITH MONTY. ALLOWS FITTING TO MOSQUITO DENSITY DATA --------------
 phi <- parameter(1)
 sigma_mv <- parameter(0.5)
-mv_offset <- parameter(0)
-mv_obs_logged <- data()
-mv_obs_logged ~ Normal(log(mv * phi + mv_offset), sigma_mv)
+sigma0 <- parameter(0.05) #Floor so that sd doesn't collapse when mu --> zero.
+mv_obs <- data()
+mv_obs ~ Normal(mv * phi, sqrt(sigma_mv^2 * (mv * phi) + sigma0^2))

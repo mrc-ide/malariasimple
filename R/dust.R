@@ -6,7 +6,7 @@ ento_deterministic <- structure(
   package = "malariasimple",
   path = NULL,
   parameters = data.frame(
-    name = c("n_days", "days", "daily_rain_input", "init_Sv", "init_Pv", "init_Iv", "dLL", "dPL", "dEL", "muLL", "muEL", "muPL", "gammaL", "mv0", "mum", "foraging_time", "gonotrophic_cycle", "betaL", "init_PL", "init_LL", "init_EL", "max_smc_cov", "max_itn_cov", "Q0", "phi_bednets", "r_itn_daily", "s_itn_daily", "num_int", "phi", "sigma_mv", "mv_offset"),
+    name = c("n_days", "days", "daily_rain_input", "init_Sv", "init_Pv", "init_Iv", "dLL", "dPL", "dEL", "muLL", "muEL", "muPL", "gammaL", "mv0", "mum", "foraging_time", "gonotrophic_cycle", "betaL", "init_PL", "init_LL", "init_EL", "max_smc_cov", "max_itn_cov", "Q0", "phi_bednets", "r_itn_daily", "s_itn_daily", "num_int", "phi", "sigma_mv", "sigma0"),
     type = c("int", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "real_type", "int", "real_type", "real_type", "real_type"),
     constant = c(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE, FALSE),
     required = c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE),

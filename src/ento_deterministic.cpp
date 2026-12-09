@@ -35,7 +35,7 @@
 // [[dust2::parameter(num_int, type = "int", rank = 0, required = TRUE, constant = TRUE)]]
 // [[dust2::parameter(phi, type = "real_type", rank = 0, required = FALSE, constant = FALSE)]]
 // [[dust2::parameter(sigma_mv, type = "real_type", rank = 0, required = FALSE, constant = FALSE)]]
-// [[dust2::parameter(mv_offset, type = "real_type", rank = 0, required = FALSE, constant = FALSE)]]
+// [[dust2::parameter(sigma0, type = "real_type", rank = 0, required = FALSE, constant = FALSE)]]
 class ento_deterministic {
 public:
   ento_deterministic() = delete;
@@ -90,7 +90,7 @@ public:
     int num_int;
     real_type phi;
     real_type sigma_mv;
-    real_type mv_offset;
+    real_type sigma0;
     real_type mum_use;
     real_type b_lambda;
     std::vector<real_type> cov_;
@@ -114,7 +114,7 @@ public:
     std::vector<real_type> whi;
   };
   struct data_type {
-    real_type mv_obs_logged;
+    real_type mv_obs;
   };
   static dust2::packing packing_state(const shared_state& shared) {
     return shared.odin.packing.state;
@@ -150,7 +150,7 @@ public:
     dim.z_.set({static_cast<size_t>(4)});
     const real_type phi = dust2::r::read_real(parameters, "phi", 1);
     const real_type sigma_mv = dust2::r::read_real(parameters, "sigma_mv", static_cast<real_type>(0.5));
-    const real_type mv_offset = dust2::r::read_real(parameters, "mv_offset", 0);
+    const real_type sigma0 = dust2::r::read_real(parameters, "sigma0", static_cast<real_type>(0.050000000000000003));
     dim.days.set({static_cast<size_t>(n_days + 1)});
     dim.daily_rain_input.set({static_cast<size_t>(n_days + 1)});
     const real_type mum_use = mum;
@@ -193,7 +193,7 @@ public:
       {"EL", {}}
     };
     odin.packing.state.copy_offset(odin.offset.state.begin());
-    return shared_state{odin, dim, n_days, init_Sv, init_Pv, init_Iv, dLL, dPL, dEL, muLL, muEL, muPL, gammaL, mv0, mum, foraging_time, gonotrophic_cycle, betaL, init_PL, init_LL, init_EL, max_smc_cov, max_itn_cov, Q0, phi_bednets, num_int, phi, sigma_mv, mv_offset, mum_use, b_lambda, cov_, days, daily_rain_input, p10, p2, r_itn_daily, s_itn_daily, cov, interpolate_rain_input, interpolate_r_itn, interpolate_s_itn};
+    return shared_state{odin, dim, n_days, init_Sv, init_Pv, init_Iv, dLL, dPL, dEL, muLL, muEL, muPL, gammaL, mv0, mum, foraging_time, gonotrophic_cycle, betaL, init_PL, init_LL, init_EL, max_smc_cov, max_itn_cov, Q0, phi_bednets, num_int, phi, sigma_mv, sigma0, mum_use, b_lambda, cov_, days, daily_rain_input, p10, p2, r_itn_daily, s_itn_daily, cov, interpolate_rain_input, interpolate_r_itn, interpolate_s_itn};
   }
   static internal_state build_internal(const shared_state& shared) {
     std::vector<real_type> w_(shared.dim.w_.size);
@@ -205,8 +205,8 @@ public:
     return internal_state{w_, z_, w, z, zhi, whi};
   }
   static data_type build_data(cpp11::list data, const shared_state& shared) {
-    auto mv_obs_logged = dust2::r::read_real(data, "mv_obs_logged", NA_REAL);
-    return data_type{mv_obs_logged};
+    auto mv_obs = dust2::r::read_real(data, "mv_obs", NA_REAL);
+    return data_type{mv_obs};
   }
   static void update_shared(cpp11::list parameters, shared_state& shared) {
     shared.init_Sv = dust2::r::read_real(parameters, "init_Sv", shared.init_Sv);
@@ -233,7 +233,7 @@ public:
     shared.phi_bednets = dust2::r::read_real(parameters, "phi_bednets", shared.phi_bednets);
     shared.phi = dust2::r::read_real(parameters, "phi", shared.phi);
     shared.sigma_mv = dust2::r::read_real(parameters, "sigma_mv", shared.sigma_mv);
-    shared.mv_offset = dust2::r::read_real(parameters, "mv_offset", shared.mv_offset);
+    shared.sigma0 = dust2::r::read_real(parameters, "sigma0", shared.sigma0);
     shared.mum_use = shared.mum;
     shared.b_lambda = (shared.gammaL * shared.muLL / shared.muEL - shared.dEL / shared.dLL + (shared.gammaL - 1) * shared.muLL * shared.dEL);
     shared.cov_[0] = (1 - shared.max_itn_cov) * (1 - shared.max_smc_cov);
@@ -314,7 +314,7 @@ public:
     auto unless_nan = [](real_type x) { return std::isnan(x) ? 0 : x; };
     const auto mv = state[1];
     real_type odin_ll = 0;
-    odin_ll += unless_nan(monty::density::normal(data.mv_obs_logged, monty::math::log<real_type>(mv * shared.phi + shared.mv_offset), shared.sigma_mv, true));
+    odin_ll += unless_nan(monty::density::normal(data.mv_obs, mv * shared.phi, monty::math::sqrt<real_type>(monty::math::pow<real_type>(shared.sigma_mv, 2) * (mv * shared.phi) + monty::math::pow<real_type>(shared.sigma0, 2)), true));
     return odin_ll;
   }
 };
